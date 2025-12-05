@@ -1,0 +1,317 @@
+/* --- Global Styles & Reset --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6; /* Light gray background */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* --- Header & Footer --- */
+header {
+    background-color: #ffffff;
+    padding: 15px 40px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #007bff; /* Primary brand color */
+}
+
+.security-badge {
+    background-color: #28a745; /* Green for security */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+    font-size: 0.9em;
+    color: #666;
+}
+
+footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* --- Main Layout (Desktop Default) --- */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    display: flex;
+    gap: 30px; /* Space between payment form and summary */
+    align-items: flex-start; /* Align top */
+}
+
+/* --- Payment Container (Left Side) --- */
+.payment-container {
+    flex: 2; /* Takes up more space */
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- Order Summary (Right Side) --- */
+.order-details {
+    flex: 1; /* Takes up less space */
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    position: sticky; 
+    top: 20px;
+}
+
+/* --- General Content Styles (Applies to both) --- */
+.payment-container h1 {
+    color: #333;
+    margin-top: 0;
+}
+
+.order-summary {
+    background-color: #e9f0ff; 
+    padding: 15px;
+    border-radius: 4px;
+    border-left: 5px solid #007bff;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.method-selector {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.method-selector button {
+    flex-grow: 1;
+    padding: 12px 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.method-selector button.active {
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+    font-weight: bold;
+}
+
+.method-details.hidden {
+    display: none;
+}
+.method-details {
+    padding-top: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    font-size: 1em;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .half-width {
+    flex: 1;
+}
+
+.pay-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.pay-button:hover {
+    background-color: #0056b3;
+}
+
+.paypal-button {
+    background-color: #ffc439; 
+    color: #16365b;
+}
+
+.paypal-button:hover {
+    background-color: #e0ac2b;
+}
+
+.method-details ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    background-color: #f8f8f8;
+    border: 1px dashed #ddd;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.method-details li {
+    margin-bottom: 10px;
+}
+
+.method-details .note {
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 15px;
+}
+
+.method-details input[readonly] {
+    background-color: #eee;
+    cursor: copy;
+    font-family: monospace;
+}
+
+.order-details h2 {
+    color: #007bff;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.item-list p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95em;
+    margin: 8px 0;
+}
+
+.totals {
+    margin-top: 15px;
+}
+
+.totals p, .totals h3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.totals h3 {
+    font-size: 1.2em;
+    color: #333;
+}
+
+.totals h3 span {
+    font-weight: bold;
+    color: #007bff;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 15px 0;
+}
+
+/* ================================================= */
+/* --- MOBILE RESPONSIVENESS (Media Queries) --- */
+/* ================================================= */
+
+/* Applies styles when screen width is 900px or less (e.g., tablets and phones) */
+@media (max-width: 900px) {
+    
+    header {
+        padding: 15px 20px;
+    }
+
+    main {
+        /* Changes the main container from two columns (flex) to a single column (stacking) */
+        flex-direction: column;
+        margin: 20px 10px; /* Use smaller margins on mobile */
+        padding: 0;
+    }
+
+    /* Adjust padding for the content sections */
+    .payment-container {
+        padding: 20px;
+        order: 2; /* Puts the payment form *after* the summary on mobile */
+    }
+
+    .order-details {
+        padding: 20px;
+        order: 1; /* Puts the summary *before* the payment form on mobile */
+        width: auto; /* Allow it to take full width */
+        position: static; /* Remove sticky position on mobile */
+        margin-bottom: 20px;
+    }
+
+    /* Make the form row stack vertically on smaller screens */
+    .form-row {
+        flex-direction: column;
+        gap: 0; /* Remove gap when stacking */
+    }
+
+    /* Make the method selector buttons stack vertically on smaller screens, and widen the button area */
+    .method-selector {
+        flex-wrap: wrap; /* Allows buttons to wrap to the next line */
+        border-bottom: none;
+    }
+    
+    .method-selector button {
+        flex-basis: 50%; /* Each button takes up 50% width */
+        border-bottom: 3px solid transparent;
+    }
+    
+    .method-selector button.active {
+        /* Ensure the active indicator is still visible */
+        border-bottom: 3px solid #007bff;
+    }
+
+    footer {
+        padding: 15px 10px;
+    }
+}
+
+/* Optional: Even smaller screens (e.g., older phones) */
+@media (max-width: 480px) {
+    .method-selector button {
+        flex-basis: 100%; /* Each button takes up 100% width, stacking completely */
+    }
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
